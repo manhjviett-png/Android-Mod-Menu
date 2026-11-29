@@ -1,6 +1,6 @@
 #include <dobby.h>
-#include "imgui.h"
-#include "Menu.h"
+#include "ImGui/imgui.h"
+#include "Menu/Menu.h"
 #include <pthread.h>
 #include <unistd.h>
 #include <math.h>
