@@ -17,6 +17,9 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
 
+    - name: Setup Android SDK
+      uses: android-actions/setup-android@v3
+
     - name: Setup Android NDK
       uses: nttld/setup-ndk@v1
       with:
@@ -27,13 +30,11 @@ jobs:
       run: chmod +x gradlew
 
     - name: Build with Gradle
-      run: ./gradlew :app:assembleRelease
+      run: ./gradlew assembleRelease
 
     - name: Upload Build Output
       uses: actions/upload-artifact@v4
       with:
         name: libmodmenu
-        path: |
-          app/build/intermediates/merged_native_libs/release/out/lib/arm64-v8a/
-          app/build/intermediates/cmake/release/obj/arm64-v8a/
+        path: app/build/outputs/apk/release/ # Hoặc đường dẫn chứa file .so nếu có
         if-no-files-found: warn
