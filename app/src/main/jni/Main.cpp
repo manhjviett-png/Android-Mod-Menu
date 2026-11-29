@@ -1,5 +1,5 @@
 #include <dobby.h>
-#include "ImGui/imgui.h"
+#include "imgui/imgui.h"
 #include "Menu/Menu.h"
 #include <pthread.h>
 #include <unistd.h>
